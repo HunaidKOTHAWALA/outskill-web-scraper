@@ -26,7 +26,9 @@ export async function POST(req: NextRequest) {
     
     // In newer Firecrawl SDKs, scrapeUrl is under the v1 object, or the response structure might be slightly different.
     // Let's use firecrawl.v1.scrapeUrl if available, otherwise firecrawl.scrapeUrl
-    const scrapeMethod = firecrawl.v1 ? firecrawl.v1.scrapeUrl.bind(firecrawl.v1) : firecrawl.scrapeUrl.bind(firecrawl);
+    const scrapeMethod = firecrawl.v1 
+      ? firecrawl.v1.scrapeUrl.bind(firecrawl.v1) 
+      : (firecrawl as any).scrapeUrl.bind(firecrawl);
     
     const scrapeResult = await scrapeMethod(url, {
       formats: ["markdown"],
